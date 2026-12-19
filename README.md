@@ -13,7 +13,7 @@ An interactive WebGIS and R-based remote sensing workflow for analyzing spectral
 ### Resampling Approach (Manual vs. Library)
 This repository includes a standalone manual bilinear interpolation script (`resampling.r`) implemented with `stars` that calculates geographic pixel centers, continuous source indices, fractional weights, and the four-neighbor weighted sum to resample 20 m Sentinel-2 bands (e.g., `B11`) to a 10 m grid (`B04`).
 
-In the final processing pipeline (`Rcode_2.R`), we switched to the built-in `terra::resample()` function (`method = "bilinear"` for 20 m bands `B05`, `B11`, and `B12`, and `method = "near"` for aligning the east and west 10 m tiles) for better processing speed and stability across the full mosaicked dataset.
+In the final processing pipeline (`main.R`), we switched to the built-in `terra::resample()` function (`method = "bilinear"` for 20 m bands `B05`, `B11`, and `B12`, and `method = "near"` for aligning the east and west 10 m tiles) for better processing speed and stability across the full mosaicked dataset.
 
 ### Processing Workflow (`Rcode_2.R`)
 1. **Preprocessing & Mosaicking:** Crops both Sentinel-2B scenes to the Kabupaten Sidoarjo boundary, masks orbit-edge no-data pixels (`B04 <= 0`), mosaics the west and east tiles, and converts digital numbers to surface reflectance using the Baseline `05.12` formula: `(DN - 1000) / 10000`, clamped to `[0, 1]`.
